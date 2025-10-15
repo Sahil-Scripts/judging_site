@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DSC Judging — Dashboard</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">DSC</div>
+        <div class="title">DSC Hiring — Judging Panel</div>
+      </div>
+      <div class="top-actions">
+        <select id="divisionSelect" class="division-select"></select>
+        <button id="exportBtn" class="btn ghost">Export</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="left-panel card">
+        <h3>Evaluate Candidate</h3>
+
+        <label class="field">
+          <span>Candidate name</span>
+          <input id="candidateName" placeholder="Full name" />
+        </label>
+
+        <div id="criteriaForm" class="criteria"></div>
+
+        <label class="field">
+          <span>Notes (what you liked)</span>
+          <textarea id="notes" rows="3" placeholder="Type short feedback..."></textarea>
+        </label>
+
+        <div class="submit-row">
+          <div class="totals">
+            <div>Total: <span id="totalVal">0</span></div>
+            <div>Percent: <span id="percentVal">0%</span></div>
+          </div>
+          <button id="submitBtn" class="btn primary">Submit</button>
+        </div>
+      </section>
+
+      <section class="right-panel">
+        <div class="card leaderboard-card">
+          <div class="card-head">
+            <h4 id="boardTitle">Leaderboard</h4>
+            <small id="statsSummary"></small>
+          </div>
+          <div class="chartWrap">
+            <canvas id="leaderChart"></canvas>
+          </div>
+          <div id="leaderList" class="leaderList"></div>
+        </div>
+
+        <div class="card recent-card">
+          <h4>Recent Submissions</h4>
+          <div id="recentList"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Local app — data saved to <code>judging.xlsx</code> (or backup if file locked)</span>
+      <span>Made for DSC</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

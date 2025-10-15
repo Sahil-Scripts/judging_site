@@ -1,0 +1,16 @@
+{
+  "name": "dsc-judging",
+  "version": "1.0.0",
+  "description": "Local judging site for DSC club — scores saved to judging.xlsx (4 sheets).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "exceljs": "^4.3.0",
+    "express": "^4.18.2",
+    "glob": "^11.0.3"
+  }
+}
